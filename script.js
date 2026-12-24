@@ -218,7 +218,7 @@ const SKILLS = [
         current = (current + 1) % total;
         assignDeck();
         animating = false;
-      }, 380);
+      }, 500);
     };
 
     const goPrev = () => {
@@ -231,7 +231,7 @@ const SKILLS = [
       setTimeout(() => {
         top.classList.remove("enter-left");
         animating = false;
-      }, 390);
+      }, 500);
     };
 
     // Drag / swipe (touch + mouse)

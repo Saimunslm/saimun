@@ -91,16 +91,16 @@ code{background:#0006;border:1px solid var(--line);border-radius:6px;padding:.05
 .gallery-hint{color:var(--muted);margin:-.4rem 0 1rem;font-size:.9rem;text-align:center}
 .card-stack{position:relative;aspect-ratio:1/1;max-width:480px;margin:1.1rem auto 1.6rem;touch-action:pan-y;perspective:900px}
 .card-stack:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
-.stack-card{position:absolute;inset:0;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 16px 36px #0009;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease;will-change:transform}
+.stack-card{position:absolute;inset:0;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 16px 36px #0009;transition:transform .52s cubic-bezier(.3,1.25,.55,1),opacity .45s ease;will-change:transform}
 .stack-card img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.stack-card.is-top{z-index:3;cursor:grab;transform:none;border:4px solid #f4efe4;box-shadow:0 22px 44px #000b}
+.stack-card.is-top{z-index:3;cursor:grab;transform:none;box-shadow:0 22px 44px #000b}
 .stack-card.is-top.is-dragging{transition:none;cursor:grabbing}
 .stack-card.is-second{z-index:2;transform:translate(-14px,-10px) scale(.97) rotate(-5deg);opacity:.92}
 .stack-card.is-third{z-index:1;transform:translate(15px,12px) scale(.94) rotate(6deg);opacity:.75}
 .stack-card.is-behind{display:none}
-.stack-card.exit-left{transform:translateX(-115%) rotate(-9deg)!important;opacity:0}
-.stack-card.exit-right{transform:translateX(115%) rotate(9deg)!important;opacity:0}
-.stack-card.enter-left{animation:stackInLeft .38s cubic-bezier(.22,1,.36,1)}
+.stack-card.exit-left{transform:translateX(-132%) rotate(-10deg)!important;opacity:0}
+.stack-card.exit-right{transform:translateX(132%) rotate(10deg)!important;opacity:0}
+.stack-card.enter-left{animation:stackInLeft .5s cubic-bezier(.3,1.2,.55,1)}
 @keyframes stackInLeft{from{transform:translateX(-55%) rotate(-6deg) scale(.96);opacity:.5}to{transform:none;opacity:1}}
 .stack-controls{display:flex;align-items:center;justify-content:center;gap:1.4rem}
 .stack-btn{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);font-size:1.4rem;font-weight:800;cursor:pointer;line-height:1;display:grid;place-items:center}
