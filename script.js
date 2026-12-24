@@ -184,25 +184,92 @@ const SKILLS = [
   if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 
-  // 6b) Gallery drag-to-scroll (desktop); mobile-e native swipe kaj kore
-  const galleryTrack = document.getElementById("galleryTrack");
-  if (galleryTrack && window.matchMedia("(pointer:fine)").matches) {
-    let down = false, startX = 0, startScroll = 0;
-    galleryTrack.addEventListener("pointerdown", (e) => {
-      down = true; startX = e.clientX; startScroll = galleryTrack.scrollLeft;
-      galleryTrack.classList.add("is-dragging");
-      galleryTrack.setPointerCapture(e.pointerId);
+  // 6b) Gallery — card stack (tasher bundle): swipe korle uporer card side-e jay, pichoner ta ashe
+  const stack = document.getElementById("cardStack");
+  if (stack) {
+    const cards = Array.from(stack.querySelectorAll(".stack-card"));
+    const counter = document.getElementById("stackCounter");
+    const total = cards.length;
+    let current = 0;
+    let animating = false;
+
+    const assignDeck = () => {
+      cards.forEach((card, i) => {
+        const offset = (i - current + total) % total;
+        card.classList.toggle("is-top", offset === 0);
+        card.classList.toggle("is-second", offset === 1);
+        card.classList.toggle("is-third", offset === 2);
+        card.classList.toggle("is-behind", offset > 2);
+      });
+      if (counter) counter.textContent = current + 1 + " / " + total;
+    };
+
+    const topCard = () => cards[current];
+
+    const goNext = (side) => {
+      if (animating || total < 2) return;
+      animating = true;
+      const top = topCard();
+      top.style.transform = "";
+      top.classList.remove("is-dragging");
+      top.classList.add(side === "right" ? "exit-right" : "exit-left");
+      setTimeout(() => {
+        top.classList.remove("exit-left", "exit-right");
+        current = (current + 1) % total;
+        assignDeck();
+        animating = false;
+      }, 380);
+    };
+
+    const goPrev = () => {
+      if (animating || total < 2) return;
+      animating = true;
+      current = (current - 1 + total) % total;
+      assignDeck();
+      const top = topCard();
+      top.classList.add("enter-left");
+      setTimeout(() => {
+        top.classList.remove("enter-left");
+        animating = false;
+      }, 390);
+    };
+
+    // Drag / swipe (touch + mouse)
+    let startX = null;
+    stack.addEventListener("pointerdown", (e) => {
+      if (animating) return;
+      startX = e.clientX;
+      topCard().classList.add("is-dragging");
+      try { stack.setPointerCapture(e.pointerId); } catch (_) {}
     });
-    galleryTrack.addEventListener("pointermove", (e) => {
-      if (!down) return;
-      galleryTrack.scrollLeft = startScroll - (e.clientX - startX);
+    stack.addEventListener("pointermove", (e) => {
+      if (startX === null || animating) return;
+      const dx = e.clientX - startX;
+      topCard().style.transform = "translateX(" + dx + "px) rotate(" + dx / 24 + "deg)";
     });
-    ["pointerup", "pointercancel"].forEach((ev) =>
-      galleryTrack.addEventListener(ev, () => {
-        down = false;
-        galleryTrack.classList.remove("is-dragging");
-      })
-    );
+    const endDrag = (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      const top = topCard();
+      top.classList.remove("is-dragging");
+      if (Math.abs(dx) > 70) {
+        goNext(dx > 0 ? "right" : "left");
+      } else {
+        top.style.transform = "";
+      }
+    };
+    stack.addEventListener("pointerup", endDrag);
+    stack.addEventListener("pointercancel", endDrag);
+
+    document.getElementById("stackNext")?.addEventListener("click", () => goNext("left"));
+    document.getElementById("stackPrev")?.addEventListener("click", goPrev);
+    stack.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); goNext("left"); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goPrev(); }
+    });
+
+    assignDeck();
   }
 
   // 7) Contact form -> WhatsApp

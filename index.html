@@ -112,25 +112,30 @@
 
         <article class="bio-card gallery-card reveal">
           <h3>Gallery <span>গ্যালারি</span></h3>
-          <p class="gallery-hint">← → swipe kore dekhun • Swipe to see all photos</p>
-          <div class="gallery-track" id="galleryTrack" tabindex="0" aria-label="Photo gallery — swipe ba scroll kore sob chobi dekhun">
-            <figure class="gallery-item"><img src="images/gallery/photo-01.jpg" alt="Saimun Islam — photo 1" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-02.jpg" alt="Saimun Islam — photo 2" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-03.jpg" alt="Saimun Islam — photo 3" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-04.jpg" alt="Saimun Islam — photo 4" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-05.jpg" alt="Saimun Islam — photo 5" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-06.jpg" alt="Saimun Islam — photo 6" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-07.jpg" alt="Saimun Islam — photo 7" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-08.jpg" alt="Saimun Islam — photo 8" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-09.jpg" alt="Saimun Islam — photo 9" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-10.jpg" alt="Saimun Islam — photo 10" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-11.jpg" alt="Saimun Islam — photo 11" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-12.jpg" alt="Saimun Islam — photo 12" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-13.jpg" alt="Saimun Islam — photo 13" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-14.jpg" alt="Saimun Islam — photo 14" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-15.jpg" alt="Saimun Islam — photo 15" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-16.jpg" alt="Saimun Islam — photo 16" loading="lazy" /></figure>
-            <figure class="gallery-item"><img src="images/gallery/photo-17.jpg" alt="Saimun Islam — photo 17" loading="lazy" /></figure>
+          <p class="gallery-hint">👆 Swipe korun — uporer chobi side-e jabe, pichoner ta asbe</p>
+          <div class="card-stack" id="cardStack" tabindex="0" role="group" aria-label="Photo gallery — swipe kore chobi dekhun, arrow key ba button-o use korte paren">
+            <figure class="stack-card is-top"><img src="images/gallery/photo-01.jpg" alt="Saimun Islam — photo 1" loading="eager" draggable="false" /></figure>
+            <figure class="stack-card is-second"><img src="images/gallery/photo-02.jpg" alt="Saimun Islam — photo 2" loading="eager" draggable="false" /></figure>
+            <figure class="stack-card is-third"><img src="images/gallery/photo-03.jpg" alt="Saimun Islam — photo 3" loading="eager" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-04.jpg" alt="Saimun Islam — photo 4" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-05.jpg" alt="Saimun Islam — photo 5" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-06.jpg" alt="Saimun Islam — photo 6" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-07.jpg" alt="Saimun Islam — photo 7" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-08.jpg" alt="Saimun Islam — photo 8" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-09.jpg" alt="Saimun Islam — photo 9" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-10.jpg" alt="Saimun Islam — photo 10" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-11.jpg" alt="Saimun Islam — photo 11" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-12.jpg" alt="Saimun Islam — photo 12" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-13.jpg" alt="Saimun Islam — photo 13" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-14.jpg" alt="Saimun Islam — photo 14" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-15.jpg" alt="Saimun Islam — photo 15" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-16.jpg" alt="Saimun Islam — photo 16" loading="lazy" draggable="false" /></figure>
+            <figure class="stack-card is-behind"><img src="images/gallery/photo-17.jpg" alt="Saimun Islam — photo 17" loading="lazy" draggable="false" /></figure>
+          </div>
+          <div class="stack-controls">
+            <button type="button" class="stack-btn" id="stackPrev" aria-label="Agert chobi dekhun">&#8592;</button>
+            <span class="stack-counter" id="stackCounter" aria-live="polite">1 / 17</span>
+            <button type="button" class="stack-btn" id="stackNext" aria-label="Porer chobi dekhun">&#8594;</button>
           </div>
         </article>
 
