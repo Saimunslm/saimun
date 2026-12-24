@@ -140,6 +140,14 @@ code{background:#0006;border:1px solid var(--line);border-radius:6px;padding:.05
 .contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold);outline:none}
 .form-note{color:var(--gold);min-height:1.4em;margin:0;font-size:.9rem}
 
+/* Social links */
+.social-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.social-links a{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;border-radius:999px;padding:.55rem 1rem;font-weight:600;font-size:.92rem}
+.social-links a:hover{border-color:var(--gold);color:var(--gold)}
+.social-links svg{width:20px;height:20px;flex:none;color:var(--gold)}
+.social-links-footer{margin-top:0}
+@media(max-width:560px){.social-links-footer a span{display:none}.social-links-footer a{padding:.55rem .7rem}}
+
 /* Footer / float / lightbox */
 .footer{border-top:1px solid var(--line);padding:2rem 0}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
