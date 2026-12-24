@@ -200,9 +200,7 @@ const SKILLS = [
     });
   }
 
-  // 8) Print / Save CV + year
-  const printBtn = document.getElementById("printBtn");
-  if (printBtn) printBtn.addEventListener("click", () => window.print());
+  // 8) Year
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
