@@ -58,6 +58,15 @@ const SKILLS = [
   const wa = document.getElementById("waFloat");
   if (wa) wa.href = "https://wa.me/" + PROFILE.phoneIntl;
 
+  // 1b) ছবি লোড হলে placeholder লুকান (না হলে দুটো বক্স দেখাবে)
+  const profileImg = document.getElementById("profileImg");
+  const photoPlaceholder = document.getElementById("photoPlaceholder");
+  if (profileImg && photoPlaceholder) {
+    const hidePlaceholder = () => (photoPlaceholder.style.display = "none");
+    if (profileImg.complete && profileImg.naturalWidth > 0) hidePlaceholder();
+    else profileImg.addEventListener("load", hidePlaceholder);
+  }
+
   // 2) Skills bars
   const skillsList = document.getElementById("skillsList");
   if (skillsList) {
