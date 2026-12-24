@@ -184,6 +184,27 @@ const SKILLS = [
   if (lb) lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
 
+  // 6b) Gallery drag-to-scroll (desktop); mobile-e native swipe kaj kore
+  const galleryTrack = document.getElementById("galleryTrack");
+  if (galleryTrack && window.matchMedia("(pointer:fine)").matches) {
+    let down = false, startX = 0, startScroll = 0;
+    galleryTrack.addEventListener("pointerdown", (e) => {
+      down = true; startX = e.clientX; startScroll = galleryTrack.scrollLeft;
+      galleryTrack.classList.add("is-dragging");
+      galleryTrack.setPointerCapture(e.pointerId);
+    });
+    galleryTrack.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      galleryTrack.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    ["pointerup", "pointercancel"].forEach((ev) =>
+      galleryTrack.addEventListener(ev, () => {
+        down = false;
+        galleryTrack.classList.remove("is-dragging");
+      })
+    );
+  }
+
   // 7) Contact form -> WhatsApp
   const form = document.getElementById("contactForm");
   const formNote = document.getElementById("formNote");
