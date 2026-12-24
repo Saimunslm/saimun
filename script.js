@@ -30,14 +30,16 @@ const PROFILE = {
   // NOTE: National ID (CV তে আছে) গোপনীয় তথ্য — পাবলিক ওয়েবসাইটে ইচ্ছা করে বসানো হয়নি।
 };
 
-/* Skills: নাম ও শতাংশ (0-100) */
+/* Skills: group অনুযায়ী টুলের তালিকা (শতাংশ নেই) */
 const SKILLS = [
-  { name: "IT Support & Networking", level: 88 },
-  { name: "Adobe Photoshop", level: 85 },
-  { name: "Adobe Illustrator", level: 80 },
-  { name: "MS Office (Word/Excel/PowerPoint)", level: 90 },
-  { name: "DaVinci Resolve", level: 75 },
-  { name: "ERP (AgroERP24)", level: 80 },
+  {
+    group: "Design",
+    items: ["Adobe Photoshop", "Adobe Illustrator", "DaVinci Resolve"],
+  },
+  {
+    group: "IT",
+    items: ["IT Support & Networking", "MS Office (Word/Excel/PowerPoint)", "ERP (AgroERP24)"],
+  },
 ];
 
 /* ================= কোডের বাকি অংশ (বদলানোর দরকার নেই) ================= */
@@ -67,13 +69,14 @@ const SKILLS = [
     else profileImg.addEventListener("load", hidePlaceholder);
   }
 
-  // 2) Skills bars
+  // 2) Skills — group অনুযায়ী pill তালিকা
   const skillsList = document.getElementById("skillsList");
   if (skillsList) {
     skillsList.innerHTML = SKILLS.map(
-      (s) =>
-        '<li><span class="skill-top"><span>' + s.name + "</span><em>" + s.level + "%</em></span>" +
-        '<span class="bar"><i data-level="' + s.level + '"></i></span></li>'
+      (g) =>
+        '<div class="skill-group"><h4>' + g.group + "</h4><ul class=\"skill-pills\">" +
+        g.items.map((item) => "<li>" + item + "</li>").join("") +
+        "</ul></div>"
     ).join("");
   }
 
@@ -93,10 +96,7 @@ const SKILLS = [
     );
   }
 
-  // 4) Reveal on scroll + skill bars + counters
-  const animateSkills = () => {
-    document.querySelectorAll(".bar i").forEach((b) => (b.style.width = b.dataset.level + "%"));
-  };
+  // 4) Reveal on scroll + counters
   const animateCounters = () => {
     document.querySelectorAll("[data-count]").forEach((el) => {
       const target = Number(el.dataset.count);
@@ -115,7 +115,6 @@ const SKILLS = [
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add("is-visible");
-        if (e.target.querySelector(".bar i")) animateSkills();
         if (!countersDone && (e.target.querySelector("[data-count]") || e.target.hasAttribute("data-count"))) {
           countersDone = true;
           animateCounters();
