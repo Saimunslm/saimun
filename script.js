@@ -36,8 +36,8 @@ const SKILLS = [
   { name: "Adobe Photoshop", level: 85 },
   { name: "Adobe Illustrator", level: 80 },
   { name: "MS Office (Word/Excel/PowerPoint)", level: 90 },
-  { name: "HTML / CSS", level: 70 },
-  { name: "DaVinci Resolve & ERP (AgroERP24)", level: 75 },
+  { name: "DaVinci Resolve", level: 75 },
+  { name: "ERP (AgroERP24)", level: 80 },
 ];
 
 /* ================= কোডের বাকি অংশ (বদলানোর দরকার নেই) ================= */
