@@ -89,14 +89,15 @@ code{background:#0006;border:1px solid var(--line);border-radius:6px;padding:.05
 /* Gallery — tasher bundle-er moto card stack */
 .gallery-card{grid-column:1/-1}
 .gallery-hint{color:var(--muted);margin:-.4rem 0 1rem;font-size:.9rem;text-align:center}
-.card-stack{position:relative;aspect-ratio:1/1;max-width:480px;margin:1.1rem auto 1.6rem;touch-action:pan-y;perspective:900px}
+.card-stack{position:relative;aspect-ratio:1/1;max-width:480px;margin:1.5rem auto 2rem;touch-action:pan-y;perspective:900px}
 .card-stack:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
 .stack-card{position:absolute;inset:0;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 16px 36px #0009;transition:transform .52s cubic-bezier(.3,1.25,.55,1),opacity .45s ease;will-change:transform}
 .stack-card img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.stack-card.is-top{z-index:3;cursor:grab;transform:none;box-shadow:0 22px 44px #000b}
+.stack-card.is-top{z-index:4;cursor:grab;transform:none;box-shadow:0 22px 44px #000b}
 .stack-card.is-top.is-dragging{transition:none;cursor:grabbing}
-.stack-card.is-second{z-index:2;transform:translate(-14px,-10px) scale(.97) rotate(-5deg);opacity:.92}
-.stack-card.is-third{z-index:1;transform:translate(15px,12px) scale(.94) rotate(6deg);opacity:.75}
+.stack-card.is-second{z-index:3;transform:translate(-16px,-12px) scale(.965) rotate(-6deg);opacity:.92}
+.stack-card.is-third{z-index:2;transform:translate(17px,11px) scale(.94) rotate(7deg);opacity:.72}
+.stack-card.is-fourth{z-index:1;transform:translate(-5px,24px) scale(.91) rotate(-11deg);opacity:.48}
 .stack-card.is-behind{display:none}
 .stack-card.exit-left{transform:translateX(-132%) rotate(-10deg)!important;opacity:0}
 .stack-card.exit-right{transform:translateX(132%) rotate(10deg)!important;opacity:0}

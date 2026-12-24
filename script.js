@@ -199,7 +199,8 @@ const SKILLS = [
         card.classList.toggle("is-top", offset === 0);
         card.classList.toggle("is-second", offset === 1);
         card.classList.toggle("is-third", offset === 2);
-        card.classList.toggle("is-behind", offset > 2);
+        card.classList.toggle("is-fourth", offset === 3);
+        card.classList.toggle("is-behind", offset > 3);
       });
       if (counter) counter.textContent = current + 1 + " / " + total;
     };
